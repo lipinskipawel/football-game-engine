@@ -71,7 +71,7 @@ java {
 tasks {
     jar {
         manifest {
-            attributes["Main-Class"] = "io.github.lipinskipawel.board.Main"
+            attributes["Main-Class"] = "io.github.lipinskipawel.board.minimax.MainMiniMax"
         }
         dependsOn("benchmark")
     }
@@ -80,7 +80,7 @@ tasks {
     register<Jar>("benchmark") {
         archiveBaseName = "benchmark"
         manifest {
-            attributes["Main-Class"] = "io.github.lipinskipawel.board.Main"
+            attributes["Main-Class"] = "io.github.lipinskipawel.board.minimax.MainMiniMax"
         }
         from(sourceSets.main.get().output)
         standardOutputCapture.start()
