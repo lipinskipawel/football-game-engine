@@ -2,13 +2,13 @@ package io.github.lipinskipawel.board;
 
 import java.util.List;
 
-import static io.github.lipinskipawel.board.MyEvaluate.evaluate;
+import static io.github.lipinskipawel.board.Evaluate.evaluate;
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.Integer.MIN_VALUE;
 
-public final class MyMiniMax {
+public final class MiniMax {
 
-    public static List<Integer> bestMove(MyFootball position, int depth) {
+    public static List<Integer> bestMove(FootballBitBoard position, int depth) {
         final var legalMoves = position.legalMoves();
         List<Integer> bestMove = null;
 
@@ -50,7 +50,7 @@ public final class MyMiniMax {
         }
     }
 
-    private static int minmax(MyFootball position, int depth, int alpha, int beta, boolean maximizing) {
+    private static int minmax(FootballBitBoard position, int depth, int alpha, int beta, boolean maximizing) {
         if (depth == 0 || position.isGameOver()) {
             return evaluate(position);
         }

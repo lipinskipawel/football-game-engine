@@ -1,18 +1,18 @@
 package io.github.lipinskipawel.board.snail;
 
-import io.github.lipinskipawel.board.MyFootball;
+import io.github.lipinskipawel.board.FootballBitBoard;
 
 import java.util.List;
 
-import static io.github.lipinskipawel.board.MyFootball.Direction.E;
-import static io.github.lipinskipawel.board.MyFootball.Direction.N;
-import static io.github.lipinskipawel.board.MyFootball.Direction.S;
-import static io.github.lipinskipawel.board.MyFootball.Direction.W;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.E;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.N;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.S;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.W;
 
-final class MySnail {
+final class Snail {
 
-    static MyFootball snailFootballField() {
-        var board = new MyFootball();
+    static FootballBitBoard snailFootballField() {
+        var board = new FootballBitBoard();
         board.executePlayerMove(List.of(N));
         board.executePlayerMove(List.of(W));
         board.executePlayerMove(List.of(S));

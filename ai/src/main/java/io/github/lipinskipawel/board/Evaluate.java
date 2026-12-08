@@ -1,8 +1,8 @@
 package io.github.lipinskipawel.board;
 
-final class MyEvaluate {
+final class Evaluate {
 
-    static int evaluate(MyFootball position) {
+    static int evaluate(FootballBitBoard position) {
         if (position.isGameOver()) {
             if (position.isTopGoal()) {
                 return 100;

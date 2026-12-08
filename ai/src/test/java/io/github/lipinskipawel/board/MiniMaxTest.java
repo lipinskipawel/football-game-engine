@@ -5,22 +5,22 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static io.github.lipinskipawel.board.MyFootball.Direction.E;
-import static io.github.lipinskipawel.board.MyFootball.Direction.N;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.S;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.W;
-import static io.github.lipinskipawel.board.MyMiniMax.bestMove;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.E;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.N;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.S;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.W;
+import static io.github.lipinskipawel.board.MiniMax.bestMove;
 
-final class MyMiniMaxTest implements WithAssertions {
+final class MiniMaxTest implements WithAssertions {
 
     @Test
     void find_trap() {
         // given
-        var position = new MyFootball();
+        var position = new FootballBitBoard();
         position.initBoard();
         position.switchPlayer();
         position.executePlayerMove(List.of(N));
@@ -79,7 +79,7 @@ final class MyMiniMaxTest implements WithAssertions {
     @Test
     void find_trap_in_the_middle_when_white_to_move() {
         // given
-        var position = new MyFootball();
+        var position = new FootballBitBoard();
         position.initBoard();
         position.executePlayerMove(List.of(NE));
         position.executePlayerMove(List.of(SE));
@@ -110,7 +110,7 @@ final class MyMiniMaxTest implements WithAssertions {
     @Test
     void find_trap_in_the_middle_when_black_to_move() {
         // given
-        var position = new MyFootball();
+        var position = new FootballBitBoard();
         position.initBoard();
         position.executePlayerMove(List.of(NE));
         position.executePlayerMove(List.of(SE));

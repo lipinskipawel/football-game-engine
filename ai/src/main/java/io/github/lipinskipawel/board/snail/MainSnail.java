@@ -3,8 +3,8 @@ package io.github.lipinskipawel.board.snail;
 final class MainSnail {
 
     public static void main(String[] args) {
-        final var board = MySnail.snailFootballField();
-        System.out.println("My Snail test");
+        final var board = Snail.snailFootballField();
+        System.out.println("Snail test");
 
         var l = System.nanoTime();
         var moves = board.legalMoves();

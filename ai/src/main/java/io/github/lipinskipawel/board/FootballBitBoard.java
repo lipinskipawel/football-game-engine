@@ -8,7 +8,7 @@ import java.util.Objects;
 
 import static java.lang.System.arraycopy;
 
-public final class MyFootball {
+public final class FootballBitBoard {
 
     // Constants
     private static final int GRID_WIDTH = 9;
@@ -68,7 +68,7 @@ public final class MyFootball {
     /**
      * Private constructor for copying
      */
-    public MyFootball() {
+    public FootballBitBoard() {
         dirMask = new long[TOTAL_DIR_LONGS];
         visited = new long[LONGS_PER_BITBOARD];
         ballPosition = 58;
@@ -79,7 +79,7 @@ public final class MyFootball {
         drawBoard(this);
     }
 
-    private MyFootball(MyFootball myFootball) {
+    private FootballBitBoard(FootballBitBoard myFootball) {
         this.dirMask = new long[TOTAL_DIR_LONGS];
         this.visited = new long[LONGS_PER_BITBOARD];
         arraycopy(myFootball.dirMask, 0, this.dirMask, 0, TOTAL_DIR_LONGS);
@@ -93,15 +93,15 @@ public final class MyFootball {
             return List.of();
         }
         final class Level {
-            private final MyFootball board;
+            private final FootballBitBoard board;
             private final List<Integer> moves;
 
-            Level(MyFootball board) {
+            Level(FootballBitBoard board) {
                 this.board = board;
                 this.moves = new ArrayList<>();
             }
 
-            Level(MyFootball board, List<Integer> stack) {
+            Level(FootballBitBoard board, List<Integer> stack) {
                 this.board = board;
                 this.moves = stack;
             }
@@ -117,7 +117,7 @@ public final class MyFootball {
         }
 
         var currentLevels = new ArrayDeque<Level>();
-        currentLevels.push(new Level(new MyFootball(this)));
+        currentLevels.push(new Level(new FootballBitBoard(this)));
 
         List<List<Integer>> allMoves = new ArrayList<>();
         while (!currentLevels.isEmpty()) {
@@ -133,7 +133,7 @@ public final class MyFootball {
                         // consumer.accept(next.moves);
                         allMoves.add(level.push(dir));
                     } else {
-                        final var item = new Level(new MyFootball(level.board), level.push(dir));
+                        final var item = new Level(new FootballBitBoard(level.board), level.push(dir));
                         currentLevels.push(item);
                     }
                     undoMove(level.board, dir);
@@ -192,7 +192,7 @@ public final class MyFootball {
         return player == 0;
     }
 
-    private boolean isItEnd(MyFootball board) {
+    private boolean isItEnd(FootballBitBoard board) {
         var count = 0;
         for (var dir = 0; dir < 8; dir++) {
             if (allowToMove(board, dir)) {
@@ -220,7 +220,7 @@ public final class MyFootball {
         return ballPosition == 111 || ballPosition == 112 || ballPosition == 113;
     }
 
-    private boolean allowToMove(MyFootball board, int direction) {
+    private boolean allowToMove(FootballBitBoard board, int direction) {
         final var increaseBit = direction << 1; // move right, so we can catch 15. 7 becomes 14 --- 0111 -> 1110
         final var reduce64 = board.ballPosition >>> 6; // either 1, >= 64, or < 0
         int longIndex = increaseBit + reduce64; // we have 16 buckets
@@ -232,19 +232,19 @@ public final class MyFootball {
         return (flags & mask) == 0;
     }
 
-    private void executeMove(MyFootball board, int direction) {
+    private void executeMove(FootballBitBoard board, int direction) {
         blockDirection(board, direction);
         board.ballPosition += moveBall[direction];
         blockDirection(board, opposite(direction));
     }
 
-    private void undoMove(MyFootball board, int direction) {
+    private void undoMove(FootballBitBoard board, int direction) {
         unblockDirection(board, opposite(direction));
         board.ballPosition += undoBall[direction];
         unblockDirection(board, direction);
     }
 
-    private void blockDirection(MyFootball board, int direction) {
+    private void blockDirection(FootballBitBoard board, int direction) {
         final var increaseBit = direction << 1;
         final var reduce64 = board.ballPosition >>> 6;
         final int longIndex = increaseBit + reduce64;
@@ -256,7 +256,7 @@ public final class MyFootball {
         board.dirMask[longIndex] |= mask;
     }
 
-    private void unblockDirection(MyFootball board, int direction) {
+    private void unblockDirection(FootballBitBoard board, int direction) {
         final var increaseBit = direction << 1;
         final var reduce64 = board.ballPosition >>> 6;
         final int longIndex = increaseBit + reduce64;
@@ -273,7 +273,7 @@ public final class MyFootball {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        MyFootball that = (MyFootball) o;
+        FootballBitBoard that = (FootballBitBoard) o;
         return ballPosition == that.ballPosition
             && player == that.player
             && Objects.deepEquals(dirMask, that.dirMask)
@@ -296,7 +296,7 @@ public final class MyFootball {
 
     @Override
     public String toString() {
-        return "MyFootball{" +
+        return "FootballBitBoard{" +
             "dirMask=" + Arrays.toString(dirMask) +
             ", visited=" + Arrays.toString(visited) +
             ", ballPosition=" + ballPosition +
@@ -304,7 +304,7 @@ public final class MyFootball {
             '}';
     }
 
-    private void drawBoard(MyFootball board) {
+    private void drawBoard(FootballBitBoard board) {
         board.ballPosition = 9;
         goTopLeftToGoal(board);
         goAroundTopGoal(board);
@@ -320,7 +320,7 @@ public final class MyFootball {
         board.ballPosition = 58;
     }
 
-    private void goTopLeftToGoal(MyFootball board) {
+    private void goTopLeftToGoal(FootballBitBoard board) {
         blockDirection(board, Direction.N.index);
         blockDirection(board, Direction.NE.index);
         executeMove(Direction.E);
@@ -338,7 +338,7 @@ public final class MyFootball {
         blockDirection(board, Direction.NW.index);
     }
 
-    private void goAroundTopGoal(MyFootball board) {
+    private void goAroundTopGoal(FootballBitBoard board) {
         executeMove(Direction.N);
         blockDirection(board, Direction.N.index);
         blockDirection(board, Direction.NE.index);
@@ -366,7 +366,7 @@ public final class MyFootball {
         executeMove(Direction.S);
     }
 
-    private void goTopRightToGoal(MyFootball board) {
+    private void goTopRightToGoal(FootballBitBoard board) {
         blockDirection(board, Direction.NE.index);
         executeMove(Direction.E);
 
@@ -384,7 +384,7 @@ public final class MyFootball {
         blockDirection(board, Direction.N.index);
     }
 
-    private void goBottom(MyFootball board) {
+    private void goBottom(FootballBitBoard board) {
         blockDirection(board, Direction.NE.index);
         blockDirection(board, Direction.E.index);
         blockDirection(board, Direction.SE.index);
@@ -440,7 +440,7 @@ public final class MyFootball {
         blockDirection(board, Direction.SE.index);
     }
 
-    private void goBottomRightToGoal(MyFootball board) {
+    private void goBottomRightToGoal(FootballBitBoard board) {
         blockDirection(board, Direction.S.index);
         blockDirection(board, Direction.SW.index);
         executeMove(Direction.W);
@@ -458,7 +458,7 @@ public final class MyFootball {
         blockDirection(board, Direction.SE.index);
     }
 
-    private void goAroundBottomGoal(MyFootball board) {
+    private void goAroundBottomGoal(FootballBitBoard board) {
         executeMove(Direction.S);
         blockDirection(board, Direction.NE.index);
         blockDirection(board, Direction.E.index);
@@ -486,7 +486,7 @@ public final class MyFootball {
         executeMove(Direction.N);
     }
 
-    private void goBottomLeftToGoal(MyFootball board) {
+    private void goBottomLeftToGoal(FootballBitBoard board) {
         blockDirection(board, Direction.SW.index);
         executeMove(Direction.W);
 
@@ -504,7 +504,7 @@ public final class MyFootball {
         blockDirection(board, Direction.SE.index);
     }
 
-    private void goUp(MyFootball board) {
+    private void goUp(FootballBitBoard board) {
         blockDirection(board, Direction.SW.index);
         blockDirection(board, Direction.W.index);
         blockDirection(board, Direction.NW.index);

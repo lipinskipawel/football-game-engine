@@ -2,17 +2,17 @@
 ```java
 public void legalMoves(Consumer<long[]> onMoveFound) {
     final class Level {
-        private final MyFootball board;
+        private final FootballBitBoard board;
         private final long[] moves;
         private final int count;
 
-        Level(MyFootball board) {
+        Level(FootballBitBoard board) {
             this.board = board;
             this.moves = new long[4]; // start with space for 4 longs = 84 directions
             this.count = 0;
         }
 
-        Level(MyFootball board, long[] moves, int count) {
+        Level(FootballBitBoard board, long[] moves, int count) {
             this.board = board;
             this.moves = moves;
             this.count = count;
@@ -29,7 +29,7 @@ public void legalMoves(Consumer<long[]> onMoveFound) {
     }
 
     var currentLevels = new ArrayDeque<Level>();
-    currentLevels.push(new Level(new MyFootball(this)));
+    currentLevels.push(new Level(new FootballBitBoard(this)));
 
     while (!currentLevels.isEmpty()) {
         final var level = currentLevels.pop();
@@ -41,7 +41,7 @@ public void legalMoves(Consumer<long[]> onMoveFound) {
                 if (isItEnd(level.board)) {
                     onMoveFound.accept(next.moves);
                 } else {
-                    currentLevels.push(new Level(new MyFootball(level.board), next.moves, next.count));
+                    currentLevels.push(new Level(new FootballBitBoard(level.board), next.moves, next.count));
                 }
                 undoMove(level.board, dir);
             }

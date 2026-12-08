@@ -5,60 +5,60 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static io.github.lipinskipawel.board.MyFootball.Direction.E;
-import static io.github.lipinskipawel.board.MyFootball.Direction.N;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.S;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.W;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.E;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.N;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.S;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.W;
 
-class MyFootballTest implements WithAssertions {
+class FootballBitBoardTest implements WithAssertions {
 
     @Test
     void move_and_undo_the_same() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.executePlayerMove(List.of(N));
 
         // when
         myFootball.undoPlayerMove(List.of(N));
 
         // then
-        assertThat(myFootball).isEqualTo(new MyFootball());
+        assertThat(myFootball).isEqualTo(new FootballBitBoard());
     }
 
     @Test
     void move_and_undo_the_same_complex_move() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.executePlayerMove(List.of(N, E, SW, SW));
 
         // when
         myFootball.undoPlayerMove(List.of(N, E, SW, SW));
 
         // then
-        assertThat(myFootball).isEqualTo(new MyFootball());
+        assertThat(myFootball).isEqualTo(new FootballBitBoard());
     }
 
     @Test
     void legal_moves_does_not_change_state() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
 
         // when
         myFootball.legalMoves();
         myFootball.legalMoves();
 
         // then
-        assertThat(myFootball).isEqualTo(new MyFootball());
+        assertThat(myFootball).isEqualTo(new FootballBitBoard());
     }
 
     @Test
     void legal_moves_at_start() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
 
         // when
         final var legalMoves = myFootball.legalMoves();
@@ -74,13 +74,13 @@ class MyFootballTest implements WithAssertions {
             List.of(W.index),
             List.of(NW.index)
         ));
-        assertThat(myFootball).isEqualTo(new MyFootball());
+        assertThat(myFootball).isEqualTo(new FootballBitBoard());
     }
 
     @Test
     void legal_moves_after_N() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.executeMove(N);
 
         // when
@@ -101,7 +101,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void legal_moves_after_E() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.executeMove(E);
 
         // when
@@ -122,8 +122,8 @@ class MyFootballTest implements WithAssertions {
     @Test
     void both_board_are_symmetric() {
         // given
-        final var first = new MyFootball();
-        final var second = new MyFootball();
+        final var first = new FootballBitBoard();
+        final var second = new FootballBitBoard();
 
         // when
         first.executeMove(NE);
@@ -143,7 +143,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void legal_moves_after_N_and_E() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.executeMove(N);
         myFootball.executeMove(E);
 
@@ -170,7 +170,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void draw_board_correctly_and_computes_legal_move_when_close_to_W_wall() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
 
         // and init board
         myFootball.initBoard();
@@ -199,7 +199,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void draw_board_correctly_and_computes_legal_move_when_on_W_wall() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
 
         // and init board
         myFootball.initBoard();
@@ -220,7 +220,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void draw_board_correctly_and_computes_legal_move_when_close_to_E_wall() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
 
         // and init board
         myFootball.initBoard();
@@ -249,7 +249,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void corner_NW_have_0_moves() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.initBoard();
 
         // and
@@ -265,7 +265,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void corner_NE_have_0_moves() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.initBoard();
 
         // and
@@ -281,7 +281,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void corner_SE_have_0_moves() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.initBoard();
 
         // and
@@ -297,7 +297,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void corner_SW_have_0_moves() {
         // given
-        final var myFootball = new MyFootball();
+        final var myFootball = new FootballBitBoard();
         myFootball.initBoard();
 
         // and
@@ -313,9 +313,9 @@ class MyFootballTest implements WithAssertions {
     @Test
     void make_N_goal() {
         // given
-        final var left = new MyFootball();
-        final var center = new MyFootball();
-        final var right = new MyFootball();
+        final var left = new FootballBitBoard();
+        final var center = new FootballBitBoard();
+        final var right = new FootballBitBoard();
         left.initBoard();
         center.initBoard();
         right.initBoard();
@@ -342,9 +342,9 @@ class MyFootballTest implements WithAssertions {
     @Test
     void make_S_goal() {
         // given
-        final var left = new MyFootball();
-        final var center = new MyFootball();
-        final var right = new MyFootball();
+        final var left = new FootballBitBoard();
+        final var center = new FootballBitBoard();
+        final var right = new FootballBitBoard();
         left.initBoard();
         center.initBoard();
         right.initBoard();
@@ -371,7 +371,7 @@ class MyFootballTest implements WithAssertions {
     @Test
     void close_to_bottom_left_goal() {
         // given
-        final var board = new MyFootball();
+        final var board = new FootballBitBoard();
         board.initBoard();
         System.out.println(board.isFirstToMove());
 

@@ -1,24 +1,24 @@
 package io.github.lipinskipawel.board.minimax;
 
-import io.github.lipinskipawel.board.MyFootball;
+import io.github.lipinskipawel.board.FootballBitBoard;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static io.github.lipinskipawel.board.MyFootball.Direction.E;
-import static io.github.lipinskipawel.board.MyFootball.Direction.N;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.NW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.S;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SE;
-import static io.github.lipinskipawel.board.MyFootball.Direction.SW;
-import static io.github.lipinskipawel.board.MyFootball.Direction.W;
-import static io.github.lipinskipawel.board.MyMiniMax.bestMove;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.E;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.N;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.NW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.S;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SE;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.SW;
+import static io.github.lipinskipawel.board.FootballBitBoard.Direction.W;
+import static io.github.lipinskipawel.board.MiniMax.bestMove;
 
-final class MyMiniMax {
+final class MiniMax {
 
     static void findBestMove() {
-        var board = new MyFootball();
+        var board = new FootballBitBoard();
         board.initBoard();
         board.executePlayerMove(List.of(S));
         board.executePlayerMove(List.of(W));
@@ -55,36 +55,36 @@ final class MyMiniMax {
         System.out.println(toDirs(move));
     }
 
-    private static List<MyFootball.Direction> toDirs(List<Integer> moves) {
+    private static List<FootballBitBoard.Direction> toDirs(List<Integer> moves) {
         return moves.stream()
-            .map(MyMiniMax::dir)
+            .map(MiniMax::dir)
             .collect(Collectors.toList());
     }
 
-    private static MyFootball.Direction dir(int num) {
+    private static FootballBitBoard.Direction dir(int num) {
         if (num == 0) {
-            return MyFootball.Direction.N;
+            return FootballBitBoard.Direction.N;
         }
         if (num == 1) {
-            return MyFootball.Direction.NE;
+            return FootballBitBoard.Direction.NE;
         }
         if (num == 2) {
-            return MyFootball.Direction.E;
+            return FootballBitBoard.Direction.E;
         }
         if (num == 3) {
-            return MyFootball.Direction.SE;
+            return FootballBitBoard.Direction.SE;
         }
         if (num == 4) {
-            return MyFootball.Direction.S;
+            return FootballBitBoard.Direction.S;
         }
         if (num == 5) {
-            return MyFootball.Direction.SW;
+            return FootballBitBoard.Direction.SW;
         }
         if (num == 6) {
-            return MyFootball.Direction.W;
+            return FootballBitBoard.Direction.W;
         }
         if (num == 7) {
-            return MyFootball.Direction.NW;
+            return FootballBitBoard.Direction.NW;
         }
         return null;
     }
