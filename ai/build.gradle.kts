@@ -115,6 +115,18 @@ tasks {
     }
 
     test {
-        useJUnitPlatform()
+        useJUnitPlatform {
+            excludeTags("slow")
+        }
+    }
+
+    register<Test>("slowTest") {
+        description = "Runs tests tagged as slow (excluded from the default test task)."
+        group = "verification"
+        testClassesDirs = sourceSets.test.get().output.classesDirs
+        classpath = sourceSets.test.get().runtimeClasspath
+        useJUnitPlatform {
+            includeTags("slow")
+        }
     }
 }
