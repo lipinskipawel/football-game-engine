@@ -403,4 +403,46 @@ class FootballBitBoardTest implements WithAssertions {
 //            List.of(NW.index)
 //        ));
     }
+
+    @Test
+    void undo_of_a_goal_keeps_the_goal_closed() {
+        var myFootball = new FootballBitBoard();
+        myFootball.initBoard();
+        myFootball.executePlayerMove(List.of(S));
+        myFootball.executePlayerMove(List.of(NE));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(W));
+        myFootball.executePlayerMove(List.of(N)); // ball in front of the top goal
+        var before = myFootball.copy();
+
+        myFootball.executeMove(N); // goal
+        myFootball.undoMove(N.index);
+
+        assertThat(myFootball).isEqualTo(before);
+    }
+
+    @Test
+    void legal_moves_never_continue_out_of_a_goal() {
+        var myFootball = new FootballBitBoard();
+        myFootball.initBoard();
+        myFootball.executePlayerMove(List.of(S));
+        myFootball.executePlayerMove(List.of(NE));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(N));
+        myFootball.executePlayerMove(List.of(W));
+        myFootball.executePlayerMove(List.of(N)); // ball in front of the top goal
+
+        for (var move : myFootball.legalMoves()) {
+            var board = myFootball.copy();
+            for (int i = 0; i < move.size() - 1; i++) {
+                board.executeMove(move.get(i));
+                assertThat(board.isTopGoal() || board.isBottomGoal()).as("move %s passes through a goal", move).isFalse();
+            }
+        }
+    }
 }

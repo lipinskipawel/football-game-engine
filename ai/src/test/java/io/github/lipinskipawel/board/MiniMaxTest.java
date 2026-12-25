@@ -51,8 +51,10 @@ final class MiniMaxTest implements WithAssertions {
         var bestMove = bestMove(position, 2);
 
         // then
+        // NW, NW, NW scores straight away. The trap at 19 was only found while undo reopened goals and hid this goal.
         position.executePlayerMoveInt(bestMove);
-        assertThat(position.ballPosition).isEqualTo(19);
+        assertThat(bestMove).containsExactly(NW.index, NW.index, NW.index);
+        assertThat(position.isTopGoal()).isTrue();
     }
 
 

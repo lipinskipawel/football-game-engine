@@ -88,6 +88,11 @@ public final class FootballBitBoard {
         this.player = myFootball.player;
     }
 
+    /** Independent copy of this board. */
+    public FootballBitBoard copy() {
+        return new FootballBitBoard(this);
+    }
+
     public List<List<Integer>> legalMoves() {
         if (isGameOver()) {
             return List.of();
@@ -212,6 +217,27 @@ public final class FootballBitBoard {
         return count == 0;
     }
 
+    /** Ball position, {@code y * 9 + x} on the 9×13 grid (58 is the centre). */
+    public int getBallPosition() {
+        return ballPosition;
+    }
+
+    /**
+     * Whether the line from {@code node} ({@code y * 9 + x}) in direction {@code dir} is still open, judged by the bit
+     * stored at {@code node}. Goal nodes are sinks: all of their directions are blocked, so read a line into a goal
+     * from its field end.
+     */
+    public boolean isDirectionOpen(int node, Direction dir) {
+        if (node < 0 || node >= TOTAL_NODES) {
+            throw new IllegalArgumentException("Node out of range: " + node);
+        }
+        return (dirMask[(dir.index << 1) + (node >>> 6)] & (1L << (node & 63))) == 0;
+    }
+
+    private static boolean isGoalNode(int node) {
+        return (node >= 3 && node <= 5) || (node >= 111 && node <= 113);
+    }
+
     public boolean isTopGoal() {
         return ballPosition == 3 || ballPosition == 4 || ballPosition == 5;
     }
@@ -239,7 +265,11 @@ public final class FootballBitBoard {
     }
 
     private void undoMove(FootballBitBoard board, int direction) {
-        unblockDirection(board, opposite(direction));
+        // goal nodes are sinks with every direction blocked from the start: executeMove did not change them, so
+        // unblocking here would open the goal and let later moves bounce out of it
+        if (!isGoalNode(board.ballPosition)) {
+            unblockDirection(board, opposite(direction));
+        }
         board.ballPosition += undoBall[direction];
         unblockDirection(board, direction);
     }
